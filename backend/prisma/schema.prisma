@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum TaskStatus {
+  PENDING
+  POSTPONED
+  COMPLETED
+  ARCHIVED
+}
+
+model Task {
+  id            String     @id @default(uuid())
+  title         String
+  notes         String?
+  dueDate       DateTime?
+  priority      Priority   @default(MEDIUM)
+  status        TaskStatus @default(PENDING)
+  postponeCount Int        @default(0)
+  deletedAt     DateTime?
+  createdAt     DateTime   @default(now())
+}
