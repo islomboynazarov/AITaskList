@@ -5,3 +5,9 @@
 - Added `backend/src/services/taskValidation.ts` for title/notes/dueDate/priority/status validation with 400-compatible `AppError`s.
 - Added `backend/tests/TaskStateMachine.test.ts` covering legal/illegal transitions, archived edit/postpone rejection, postpone rules, and validation failures.
 - Verified: `npm run build` and `npm --prefix backend test` pass.
+
+## INC-03 — Task REST API
+- Added `backend/src/routes/tasks.ts` with create, list (status/priority filters, `deletedAt: null`), get, patch, postpone, and soft-delete endpoints delegating all status rules to `TaskStateMachine`.
+- Added `backend/src/app.ts` mounting `/api/tasks` and `/api/health` with centralized `{ "error": "..." }` error middleware (400/404/409).
+- Updated `backend/src/index.ts` to re-export `app` and listen on port 3001.
+- Verified: `npm run build`, `npm --prefix backend test`, API smoke checks on port 3001, and `@reviewer` audit all pass.

@@ -1,12 +1,6 @@
-import express from "express";
+import { app } from "./app";
 
-export const app = express();
-
-app.use(express.json());
-
-app.get("/api/health", (_req, res) => {
-  res.status(200).json({ status: "ok" });
-});
+export { app };
 
 if (typeof require !== "undefined" && typeof module !== "undefined" && require.main === module) {
   const port = Number(process.env.PORT) || 3001;

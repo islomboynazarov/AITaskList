@@ -32,7 +32,7 @@ Files (3): `backend/src/services/TaskStateMachine.ts`, `backend/src/services/tas
 - Done when: `npm run build` and `npm --prefix backend test` pass with all state-machine unit tests green.
 
 ## INC-03 — Task REST API
-Status: pending
+Status: completed
 Files (3): `backend/src/routes/tasks.ts`, `backend/src/app.ts`, `backend/src/index.ts`
 - `POST /api/tasks` (create with defaults), `GET /api/tasks` (filter by status/priority, exclude `deletedAt != null`), `GET /api/tasks/:id`, `PATCH /api/tasks/:id` (field edits and status transitions via `TaskStateMachine` only), `POST /api/tasks/:id/postpone`, `DELETE /api/tasks/:id` (soft delete via `deletedAt = now()`).
 - Centralized error middleware returns `{ "error": "..." }` with 400/404/409; server listens on port 3001.
