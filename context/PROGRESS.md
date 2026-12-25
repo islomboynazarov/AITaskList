@@ -11,3 +11,7 @@
 - Added `backend/src/app.ts` mounting `/api/tasks` and `/api/health` with centralized `{ "error": "..." }` error middleware (400/404/409).
 - Updated `backend/src/index.ts` to re-export `app` and listen on port 3001.
 - Verified: `npm run build`, `npm --prefix backend test`, API smoke checks on port 3001, and `@reviewer` audit all pass.
+
+## INC-04 — Backend API integration tests
+- Added `backend/tests/tasks.api.test.ts` covering create/400 validation, list filtering + soft-delete exclusion, 404 for missing/deleted IDs, all legal transitions + 409 illegal/ARCHIVED cases, postpone future-date behavior (`postponeCount` increment, `dueDate` update) and invalid-date 400s, and consistent `{ "error": "..." }` payloads.
+- Verified: `npm run build` and `npm --prefix backend test` pass (34 tests); `@reviewer` audit passed after adding missing legal-transition cases.

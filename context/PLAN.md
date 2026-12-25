@@ -1,4 +1,4 @@
-# PLAN: Smart Tasklist Application (v1)
+﻿# PLAN: Smart Tasklist Application (v1)
 
 Source of truth: `TASK.md`. Guardrails: `AGENTS.md`.
 Root `package.json` defines `npm run build` (`backend` + `frontend`); backend tests run via `npm --prefix backend test`.
@@ -39,7 +39,7 @@ Files (3): `backend/src/routes/tasks.ts`, `backend/src/app.ts`, `backend/src/ind
 - Done when: `npm run build` and `npm --prefix backend test` pass and the API is reachable on port 3001.
 
 ## INC-04 — Backend API integration tests
-Status: pending
+Status: completed
 Files (1): `backend/tests/tasks.api.test.ts`
 - Cover create + 400 validation, list filtering + soft-delete exclusion, 404 for missing or deleted IDs, all legal transitions and 409 rejections, ARCHIVED immutability, future-date postpone with `postponeCount` increment and `dueDate` update, and consistent `{ "error": "..." }` payloads.
 - Done when: `npm run build` and `npm --prefix backend test` pass with integration tests green.
