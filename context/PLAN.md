@@ -45,7 +45,7 @@ Files (1): `backend/tests/tasks.api.test.ts`
 - Done when: `npm run build` and `npm --prefix backend test` pass with integration tests green.
 
 ## INC-05 — Frontend task manager UI
-Status: pending
+Status: completed
 Files (3): `frontend/package.json`, `frontend/index.html`, `frontend/src/App.tsx`
 - Vite + React + TypeScript entry on port 5173 wired to the backend API on port 3001.
 - UI for creating tasks, filtering by status/priority, completing/reopening/archiving/postponing (with future due date input), and soft-deleting tasks; surfaces `{ "error": "..." }` messages inline.

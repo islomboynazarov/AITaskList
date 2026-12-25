@@ -15,3 +15,8 @@
 ## INC-04 — Backend API integration tests
 - Added `backend/tests/tasks.api.test.ts` covering create/400 validation, list filtering + soft-delete exclusion, 404 for missing/deleted IDs, all legal transitions + 409 illegal/ARCHIVED cases, postpone future-date behavior (`postponeCount` increment, `dueDate` update) and invalid-date 400s, and consistent `{ "error": "..." }` payloads.
 - Verified: `npm run build` and `npm --prefix backend test` pass (34 tests); `@reviewer` audit passed after adding missing legal-transition cases.
+
+## INC-05 — Frontend task manager UI
+- Implemented full React task manager in `frontend/src/App.tsx` wired to `http://localhost:3001/api`: create form, status/priority filters, complete/reopen/archive/postpone (future due date input), and soft-delete actions.
+- All mutations delegate to backend REST endpoints; `{ "error": "..." }` messages from 400/404/409 responses are displayed inline via `role="alert"`.
+- Verified: `npm run build` (backend + frontend Vite/TypeScript) and `npm --prefix backend test` (34 tests) pass; `@reviewer` audit PASS.
